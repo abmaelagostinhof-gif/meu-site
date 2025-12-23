@@ -194,6 +194,18 @@ body {
     outline: none;
     border-color: var(--accent);
 }
+/* ================= TELEFONE ================= */
+
+.telefone-group {
+    display: flex;
+    gap: 10px;
+}
+
+.telefone-group input:first-child {
+    width: 80px;
+    text-align: center;
+}
+
 
 /* ================= BOTÕES ================= */
 

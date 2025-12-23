@@ -27,6 +27,7 @@ function navegar(pagina, botao) {
 
 function salvarCadastro() {
     const nome = document.getElementById("nome").value.trim();
+    const ddd = document.getElementById("ddd").value.trim();
     const telefone = document.getElementById("telefone").value.trim();
     const nascimento = document.getElementById("nascimento").value;
     const status = document.getElementById("status").value;
@@ -37,7 +38,24 @@ function salvarCadastro() {
         return;
     }
 
-    const cadastro = { nome, telefone, nascimento, status };
+    if (!ddd || ddd.length !== 2) {
+        alert("Digite um DDD válido!");
+        return;
+    }
+
+    if (!telefone) {
+        alert("Digite o telefone!");
+        return;
+    }
+
+    const telefoneCompleto = `(${ddd}) ${telefone}`;
+
+    const cadastro = {
+        nome,
+        telefone: telefoneCompleto,
+        nascimento,
+        status
+    };
 
     if (indiceEdicao !== "") {
         cadastros[Number(indiceEdicao)] = cadastro;
@@ -78,8 +96,19 @@ function listarCadastros() {
 
 function editarCadastro(i) {
     const c = cadastros[i];
+
     document.getElementById("nome").value = c.nome;
-    document.getElementById("telefone").value = c.telefone;
+
+    // Separar DDD e telefone ao editar
+    const match = c.telefone.match(/\((\d{2})\)\s*(.*)/);
+    if (match) {
+        document.getElementById("ddd").value = match[1];
+        document.getElementById("telefone").value = match[2];
+    } else {
+        document.getElementById("ddd").value = "";
+        document.getElementById("telefone").value = c.telefone;
+    }
+
     document.getElementById("nascimento").value = c.nascimento;
     document.getElementById("status").value = c.status;
     document.getElementById("indiceEdicao").value = i;
@@ -125,6 +154,7 @@ function formatarData(data) {
 
 function limparForm() {
     document.getElementById("nome").value = "";
+    document.getElementById("ddd").value = "";
     document.getElementById("telefone").value = "";
     document.getElementById("nascimento").value = "";
     document.getElementById("status").value = "Ativo";
@@ -150,6 +180,7 @@ function toggleSubmenu(id) {
 listarCadastros();
 atualizarDashboard();
 navegar("cadastro");
+
 
 
 

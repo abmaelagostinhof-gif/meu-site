@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <title>Cadastro Profissional</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
     <!-- FontAwesome para ícones -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,9 +19,10 @@
         <h2>Cadastro Profissional</h2>
 
         <button class="menu-item" onclick="toggleSubmenu('cadastrosSubmenu')">
-
-            <i class="fa-solid fa-user-plus"></i> Cadastros <i class="fa-solid fa-chevron-down submenu-arrow"></i>
+            <i class="fa-solid fa-user-plus"></i> Cadastros 
+            <i class="fa-solid fa-chevron-down submenu-arrow"></i>
         </button>
+
         <div class="submenu show" id="cadastrosSubmenu">
             <button onclick="navegar('cadastro', this)">Novo Cadastro</button>
             <button onclick="navegar('lista', this)">Lista de Cadastros</button>
@@ -30,8 +33,10 @@
         </button>
 
         <button class="menu-item" onclick="toggleSubmenu('configSubmenu')">
-            <i class="fa-solid fa-gear"></i> Configurações <i class="fa-solid fa-chevron-down submenu-arrow"></i>
+            <i class="fa-solid fa-gear"></i> Configurações 
+            <i class="fa-solid fa-chevron-down submenu-arrow"></i>
         </button>
+
         <div class="submenu" id="configSubmenu">
             <button onclick="alternarTema()">🌙 Tema Claro/Escuro</button>
             <button onclick="localStorage.clear(); location.reload();">🗑 Limpar Dados</button>
@@ -44,6 +49,7 @@
         <!-- CADASTRO -->
         <section id="cadastro" class="page active">
             <h1>Novo Cadastro</h1>
+
             <div class="form-card">
                 <input type="hidden" id="indiceEdicao">
 
@@ -54,12 +60,28 @@
 
                 <div class="form-group">
                     <label>Telefone</label>
-                    <input type="text" id="telefone" placeholder="Digite o telefone">
+                    <div class="telefone-group">
+                        <input 
+                            type="text" 
+                            id="ddd" 
+                            placeholder="DDD" 
+                            maxlength="2"
+                        >
+                        <input 
+                            type="text" 
+                            id="telefone" 
+                            placeholder="Telefone"
+                        >
+                    </div>
                 </div>
 
                 <div class="form-group">
                     <label>Data de Nascimento</label>
-                    <input type="date" id="nascimento">
+                    <input 
+                        type="date" 
+                        id="nascimento" 
+                        placeholder="dd/mm/aaaa"
+                    >
                 </div>
 
                 <div class="form-group">
@@ -70,13 +92,16 @@
                     </select>
                 </div>
 
-                <button class="btn-primary" onclick="salvarCadastro()">Salvar Cadastro</button>
+                <button class="btn-primary" onclick="salvarCadastro()">
+                    Salvar Cadastro
+                </button>
             </div>
         </section>
 
         <!-- LISTA -->
         <section id="lista" class="page">
             <h1>Cadastros Salvos</h1>
+
             <table>
                 <thead>
                     <tr>
@@ -94,6 +119,7 @@
         <!-- DASHBOARD -->
         <section id="dashboard" class="page">
             <h1>Dashboard</h1>
+
             <div class="cards">
                 <div class="card">
                     <span>Total</span>
@@ -112,6 +138,7 @@
                     <h2 id="ultimoCadastro">—</h2>
                 </div>
             </div>
+
             <div class="card grafico">
                 <h3>Status</h3>
                 <div class="barra">
@@ -121,13 +148,13 @@
             </div>
         </section>
 
-
     </main>
 </div>
 
 <script src="script.js"></script>
 </body>
 </html>
+
 
 
 
